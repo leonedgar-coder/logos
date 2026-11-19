@@ -13,11 +13,38 @@ export interface PostMetadata {
   readingTime?: string;
 }
 
+/**
+ * Interpreta una fecha en formato DD-MM-AAAA (formato oficial del sitio).
+ * También acepta AAAA-MM-DD por compatibilidad.
+ */
+function parseDate(dateString: string): { day: number; month: number; year: number } | null {
+  if (!dateString) return null;
+  const parts = dateString.trim().split(/[-/]/).map((p) => parseInt(p, 10));
+  if (parts.length !== 3 || parts.some(isNaN)) return null;
+  const [a, b, c] = parts;
+  return a > 31
+    ? { year: a, month: b, day: c }  // AAAA-MM-DD
+    : { day: a, month: b, year: c }; // DD-MM-AAAA
+}
+
+/** Fecha legible en español, p. ej. "20 de ago de 2026". */
 export function formatDate(dateString: string) {
-  if (!dateString) return '';
-  const [year, month, day] = dateString.split('-');
+  const d = parseDate(dateString);
+  if (!d) return dateString || '';
   const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-  return `${day} de ${months[parseInt(month, 10) - 1]} de ${year}`;
+  return `${String(d.day).padStart(2, '0')} de ${months[d.month - 1]} de ${d.year}`;
+}
+
+/** Fecha en formato ISO (AAAA-MM-DD), necesaria para metadatos como OpenGraph. */
+export function toISODate(dateString: string) {
+  const d = parseDate(dateString);
+  if (!d) return undefined;
+  return `${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}`;
+}
+
+function dateValue(dateString: string) {
+  const d = parseDate(dateString);
+  return d ? Date.UTC(d.year, d.month - 1, d.day) : 0;
 }
 
 export function getPostBySlug(slug: string, folder: string) {
@@ -55,7 +82,7 @@ export function getAllPosts(folder: string): PostMetadata[] {
         readingTime: data.readingTime,
       };
     })
-    .sort((a, b) => (new Date(b.date).getTime() - new Date(a.date).getTime()));
+    .sort((a, b) => dateValue(b.date) - dateValue(a.date));
 
   return posts;
 }

@@ -40,7 +40,7 @@ export default function ArchivoPage() {
                 <tr className="hover:bg-gray-50 transition-colors">
                   <td className="p-4 font-serif font-medium text-brand-blue">El problema de la deificación material por sí y para sí</td>
                   <td className="p-4">Ing. Edgar León Vargas</td>
-                  <td className="p-4 hidden sm:table-cell">2026-08-20</td>
+                  <td className="p-4 hidden sm:table-cell">20-08-2026</td>
                   <td className="p-4 hidden md:table-cell">
                     <span className="px-2 py-1 text-xs font-semibold bg-green-50 text-brand-green rounded-md">Artículo</span>
                   </td>
@@ -52,7 +52,7 @@ export default function ArchivoPage() {
                 <tr className="hover:bg-gray-50 transition-colors">
                   <td className="p-4 font-serif font-medium text-brand-blue">La crisis del pensamiento moderno</td>
                   <td className="p-4">Dra. Elena Ramos</td>
-                  <td className="p-4 hidden sm:table-cell">2026-06-15</td>
+                  <td className="p-4 hidden sm:table-cell">15-06-2026</td>
                   <td className="p-4 hidden md:table-cell">
                     <span className="px-2 py-1 text-xs font-semibold bg-gray-100 text-gray-800 rounded-md">PDF</span>
                   </td>
@@ -64,7 +64,7 @@ export default function ArchivoPage() {
                 <tr className="hover:bg-gray-50 transition-colors">
                   <td className="p-4 font-serif font-medium text-brand-blue">El futuro de la IA (Diálogo)</td>
                   <td className="p-4">Panel Múltiple</td>
-                  <td className="p-4 hidden sm:table-cell">2026-05-22</td>
+                  <td className="p-4 hidden sm:table-cell">22-05-2026</td>
                   <td className="p-4 hidden md:table-cell">
                     <span className="px-2 py-1 text-xs font-semibold bg-blue-50 text-blue-800 rounded-md">Video</span>
                   </td>

@@ -1,5 +1,5 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { getPostBySlug, getAllPosts, formatDate } from "@/lib/mdx";
+import { getPostBySlug, getAllPosts, formatDate, toISODate } from "@/lib/mdx";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         title: post.meta.title,
         description: post.meta.excerpt,
         type: "article",
-        publishedTime: post.meta.date,
+        publishedTime: toISODate(post.meta.date),
         authors: post.meta.author ? [post.meta.author] : undefined,
       },
       twitter: {
