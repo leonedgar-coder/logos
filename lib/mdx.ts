@@ -11,6 +11,8 @@ export interface PostMetadata {
   author?: string;
   excerpt?: string;
   readingTime?: string;
+  /** Etiqueta en El Archivo; si falta, se muestra "Artículo". */
+  format?: string;
 }
 
 /**
@@ -80,6 +82,7 @@ export function getAllPosts(folder: string): PostMetadata[] {
         author: data.author,
         excerpt: data.excerpt,
         readingTime: data.readingTime,
+        format: data.format,
       };
     })
     .sort((a, b) => dateValue(b.date) - dateValue(a.date));

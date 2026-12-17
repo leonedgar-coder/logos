@@ -1,6 +1,17 @@
 import Link from "next/link";
+import { getAllPosts, toISODate } from "@/lib/mdx";
+
+const formatStyles: Record<string, string> = {
+  "Artículo": "bg-green-50 text-brand-green",
+  "Interactivo": "bg-amber-50 text-amber-800",
+};
 
 export default function ArchivoPage() {
+  // Todos los artículos publicados, del más reciente al más antiguo.
+  const documents = ["bitacora", "laboratorio"]
+    .flatMap((folder) => getAllPosts(folder).map((post) => ({ ...post, href: `/${folder}/${post.slug}` })))
+    .sort((a, b) => (toISODate(b.date) ?? "").localeCompare(toISODate(a.date) ?? ""));
+
   return (
     <div className="bg-white text-gray-900 min-h-screen py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -36,51 +47,28 @@ export default function ArchivoPage() {
                 </tr>
               </thead>
               <tbody className="text-gray-700 font-sans divide-y divide-gray-200">
-                
-                <tr className="hover:bg-gray-50 transition-colors">
-                  <td className="p-4 font-serif font-medium text-brand-blue">El problema de la deificación material por sí y para sí</td>
-                  <td className="p-4">Ing. Edgar León Vargas</td>
-                  <td className="p-4 hidden sm:table-cell">20-08-2026</td>
-                  <td className="p-4 hidden md:table-cell">
-                    <span className="px-2 py-1 text-xs font-semibold bg-green-50 text-brand-green rounded-md">Artículo</span>
-                  </td>
-                  <td className="p-4 text-right">
-                    <Link href="/bitacora/deificacion-material" className="text-brand-blue hover:text-brand-red font-medium text-sm">Leer</Link>
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-gray-50 transition-colors">
-                  <td className="p-4 font-serif font-medium text-brand-blue">La crisis del pensamiento moderno</td>
-                  <td className="p-4">Dra. Elena Ramos</td>
-                  <td className="p-4 hidden sm:table-cell">15-06-2026</td>
-                  <td className="p-4 hidden md:table-cell">
-                    <span className="px-2 py-1 text-xs font-semibold bg-gray-100 text-gray-800 rounded-md">PDF</span>
-                  </td>
-                  <td className="p-4 text-right">
-                    <button className="text-brand-blue hover:text-brand-red font-medium text-sm">Descargar</button>
-                  </td>
-                </tr>
-
-                <tr className="hover:bg-gray-50 transition-colors">
-                  <td className="p-4 font-serif font-medium text-brand-blue">El futuro de la IA (Diálogo)</td>
-                  <td className="p-4">Panel Múltiple</td>
-                  <td className="p-4 hidden sm:table-cell">22-05-2026</td>
-                  <td className="p-4 hidden md:table-cell">
-                    <span className="px-2 py-1 text-xs font-semibold bg-blue-50 text-blue-800 rounded-md">Video</span>
-                  </td>
-                  <td className="p-4 text-right">
-                    <button className="text-brand-blue hover:text-brand-red font-medium text-sm">Ver</button>
-                  </td>
-                </tr>
-
-
-
+                {documents.map((doc) => {
+                  const format = doc.format ?? "Artículo";
+                  return (
+                    <tr key={doc.href} className="hover:bg-gray-50 transition-colors">
+                      <td className="p-4 font-serif font-medium text-brand-blue">{doc.title}</td>
+                      <td className="p-4">{doc.author}</td>
+                      <td className="p-4 hidden sm:table-cell">{doc.date}</td>
+                      <td className="p-4 hidden md:table-cell">
+                        <span className={`px-2 py-1 text-xs font-semibold rounded-md ${formatStyles[format] ?? "bg-gray-100 text-gray-800"}`}>{format}</span>
+                      </td>
+                      <td className="p-4 text-right">
+                        <Link href={doc.href} className="text-brand-blue hover:text-brand-red font-medium text-sm">Leer</Link>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
           
           <div className="p-4 bg-gray-50 border-t border-gray-200 text-sm text-gray-500 text-center">
-            Mostrando 3 de 145 documentos
+            {documents.length} {documents.length === 1 ? "documento" : "documentos"}
           </div>
         </div>
 
